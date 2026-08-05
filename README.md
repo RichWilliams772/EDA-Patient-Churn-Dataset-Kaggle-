@@ -1,3 +1,4 @@
+
 # 🏥 AI Patient Retention Analytics Platform
 
 > A full-stack machine learning platform for predicting patient churn, explaining model decisions with SHAP, and providing privacy-conscious operational insights through an interactive dashboard.
@@ -248,6 +249,83 @@ pip install -e .
 ---
 
 ## Train the Model
+=======
+# Patient Churn Analysis
+
+Reusable Python package for predicting patient churn from behavior and satisfaction signals. Refactored from the original Kaggle notebook while **preserving** [`richellew-patientchurn-eda.ipynb`](richellew-patientchurn-eda.ipynb) unchanged.
+
+## Important limitations & responsible use
+
+This project is an **analytical / engineering demo**, not a medical device and not clinical decision-support software.
+
+- **Do not** use scores or SHAP plots to diagnose, treat, discharge, or deny care.
+- Model outputs are **statistical associations** learned from tabular features. They are **not causal** and are **not clinical interpretations**.
+- SHAP explanations describe how *this fitted model* uses transformed features for a given sample. High SHAP magnitude means strong influence on the **model output**, not proven clinical importance.
+- Correlated features (for example recency fields or satisfaction components) can split or inflate attributions; treat rankings as approximate.
+- Class imbalance, label definition, and possible leakage from inactivity-related features can distort both metrics and explanations. Validate label semantics before any operational use.
+- Results on synthetic smoke data are for testing only and must not be presented as real-world performance.
+
+If you adapt this code for a healthcare setting, involve clinical, privacy, and compliance stakeholders; follow applicable regulation; and document intended use, monitoring, and human oversight.
+
+## Dataset
+
+The notebook uses `patient_churn_dataset.csv` from Kaggle (`/kaggle/input/patientchurndataset/…`).
+
+1. Download the dataset from Kaggle (same source as the original notebook).
+2. Place the file at:
+
+```text
+data/raw/patient_churn_dataset.csv
+```
+
+Expected columns (from the original notebook):
+
+`PatientID`, `Age`, `Gender`, `State`, `Tenure_Months`, `Specialty`, `Insurance_Type`, `Visits_Last_Year`, `Missed_Appointments`, `Days_Since_Last_Visit`, `Last_Interaction_Date`, `Overall_Satisfaction`, `Wait_Time_Satisfaction`, `Staff_Satisfaction`, `Provider_Rating`, `Avg_Out_Of_Pocket_Cost`, `Billing_Issues`, `Portal_Usage`, `Referrals_Made`, `Distance_To_Facility_Miles`, `Churned`
+
+For local smoke tests without Kaggle access, synthetic data matching this schema is generated inside the test suite (`data.synthetic`).
+
+## Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
+
+# macOS + XGBoost: OpenMP is required
+# brew install libomp
+```
+
+## Project layout
+
+```text
+src/
+  data/          # load, schema, stratified split, synthetic helpers
+  features/      # FeatureEngineer + ColumnTransformer preprocessing
+  models/        # LogReg / RF / XGBoost builders, train, persist
+  evaluation/    # ROC-AUC, precision, recall, F1, confusion matrix
+  explanation/   # SHAP ExplanationService + plot writers
+  api/           # FastAPI service (predict, batch, metrics, explain, summary)
+  llm/           # Optional Gemini operational summaries + fallback
+frontend/        # React + Vite console for the API
+notebooks/       # thin training notebook (imports the package)
+docs/images/     # SHAP global/local plots
+tests/
+artifacts/       # saved best model (gitignored)
+richellew-patientchurn-eda.ipynb   # original notebook (preserved)
+```
+
+## Leakage controls
+
+- Stratified train/test split before fitting.
+- `FeatureEngineer` learns the recency `as_of` date from **training rows only**.
+- Imputation, scaling, and one-hot encoding live inside an sklearn `Pipeline` and are fit on training data only.
+- `PatientID` and raw `Last_Interaction_Date` are dropped before modeling.
+
+## Train models
+
+Trains Logistic Regression, Random Forest, and XGBoost; selects the best by test ROC-AUC; saves the full pipeline (features + preprocessing + estimator):
+>>>>>>> 79db2e6 (Upgrade patient churn analytics platform)
 
 ```bash
 PYTHONPATH=src python3 -m models.train \
@@ -257,6 +335,7 @@ PYTHONPATH=src python3 -m models.train \
   --explain-output docs/images
 ```
 
+<<<<<<< HEAD
 ---
 
 ## Start Backend
@@ -381,3 +460,163 @@ Florida Atlantic University
 ---
 
 ⭐ If you found this project interesting, consider giving it a star!
+=======
+Artifacts:
+
+- `artifacts/best_model.joblib` — fitted pipeline
+- `artifacts/best_model.meta.json` — metrics and run metadata
+- `artifacts/model_comparison.csv` — side-by-side metrics
+- `artifacts/explain_background.csv` — anonymized SHAP background (`ANON_*` IDs only)
+- `docs/images/shap_*.png` — SHAP plots when `--explain` is set
+
+## FastAPI service
+
+Serve the saved model over HTTP (OpenAPI docs at `/docs`):
+
+```bash
+# Train first so artifacts/best_model.joblib (+ explain_background.csv) exist
+PYTHONPATH=src python3 -m models.train --data data/raw/patient_churn_dataset.csv
+
+PYTHONPATH=src uvicorn api.main:app --host 0.0.0.0 --port 8000
+```
+
+Environment variables:
+
+| Variable | Purpose |
+|---|---|
+| `PATIENT_CHURN_MODEL_PATH` | Path to `best_model.joblib` |
+| `PATIENT_CHURN_BACKGROUND_PATH` | Anonymized SHAP background CSV |
+| `PATIENT_CHURN_CORS_ORIGINS` | Comma-separated CORS origins (default `*`) |
+| `PATIENT_CHURN_LOG_LEVEL` | Logging level (default `INFO`) |
+| `GEMINI_API_KEY` | Optional; enables Gemini for `/summary` (fallback always works) |
+| `GEMINI_MODEL` | Optional Gemini model id (default `gemini-2.0-flash`) |
+
+Endpoints:
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/health` | Liveness + model / explain / Gemini readiness |
+| `POST` | `/predict` | Score one feature vector (JSON) |
+| `POST` | `/predict/batch` | Score a CSV upload (multipart) |
+| `GET` | `/model/metrics` | Holdout metrics from training metadata |
+| `POST` | `/explain` | Individual SHAP contributions for one vector |
+| `POST` | `/summary` | Optional AI-assisted operational summary (ML outputs only) |
+
+### Privacy (API)
+
+- `PatientID` is **not** part of the JSON request schema.
+- CSV uploads may include `PatientID` / MRN columns; they are **discarded in memory** and never written to disk or returned.
+- Logs record request metadata (path, status, latency, row counts) — **not** patient identifiers or full feature payloads.
+- Training writes `explain_background.csv` with `ANON_*` placeholders only.
+
+Example single prediction:
+
+```bash
+curl -s http://127.0.0.1:8000/predict \
+  -H 'Content-Type: application/json' \
+  -d '{"features":{"Age":41,"Gender":"Female","State":"PA","Tenure_Months":62,"Specialty":"Pediatrics","Insurance_Type":"Medicaid","Visits_Last_Year":1,"Missed_Appointments":0,"Days_Since_Last_Visit":564,"Last_Interaction_Date":"2023-01-15","Overall_Satisfaction":3.5,"Wait_Time_Satisfaction":4.9,"Staff_Satisfaction":3.8,"Provider_Rating":4.2,"Avg_Out_Of_Pocket_Cost":306,"Billing_Issues":0,"Portal_Usage":0,"Referrals_Made":3,"Distance_To_Facility_Miles":21.4},"threshold":0.5}'
+```
+
+## React frontend
+
+A Vite + React console — **AI Patient Retention Analytics Platform** — lives in [`frontend/`](frontend/).
+
+```bash
+# terminal 1 — API
+PYTHONPATH=src uvicorn api.main:app --host 0.0.0.0 --port 8000
+
+# terminal 2 — UI
+cd frontend && npm install && npm run dev
+```
+
+Local API default: `http://127.0.0.1:8000` via `VITE_API_BASE_URL` (see `frontend/.env.example`).
+
+Production build:
+
+```bash
+cd frontend && npm run build
+```
+
+Dashboard highlights: live metrics cards, model comparison chart, confusion matrix, batch risk distribution + CSV download, printable executive report. See [`frontend/README.md`](frontend/README.md).
+
+### Deploy frontend (Vercel)
+
+1. Root directory: `frontend`
+2. Env: `VITE_API_BASE_URL=https://<your-api-host>`
+3. Uses `frontend/vercel.json` for SPA routing
+
+### Deploy backend (Render or Railway)
+
+- **Render**: use root [`render.yaml`](render.yaml), or create a Web Service with  
+  `pip install -r requirements.txt && pip install -e .` and  
+  `PYTHONPATH=src uvicorn api.main:app --host 0.0.0.0 --port $PORT`
+- **Railway**: use root [`Dockerfile`](Dockerfile), or the same start command
+- Upload/include `artifacts/best_model.joblib`, `artifacts/best_model.meta.json`, and `artifacts/explain_background.csv` (gitignored by default)
+- Set `PATIENT_CHURN_CORS_ORIGINS` to your Vercel origin
+- Optionally set `GEMINI_API_KEY` (summary falls back if unset)
+- Do not commit secrets
+
+## Optional AI-assisted operational summary
+
+`POST /summary` accepts **ML outputs only** (probability, predicted label, threshold, model name, optional SHAP feature names). It never accepts names, emails, MRNs, or other identifiers.
+
+- The deterministic ML probability remains the source of truth (echoed back as `ml_probability`).
+- Gemini may only discuss those outputs and an allow-listed set of operational intervention categories.
+- If `GEMINI_API_KEY` is missing or the Gemini call fails, a deterministic **fallback** summary is returned.
+- Responses are labeled as an **AI-assisted operational summary** and include a non-clinical disclaimer.
+
+## Predict
+
+```python
+from models.persist import load_pipeline
+from models.train import predict_churn
+from data.load import load_raw_data, split_features_target
+
+pipeline = load_pipeline("artifacts/best_model.joblib")
+X, _ = split_features_target(load_raw_data("data/raw/patient_churn_dataset.csv"))
+labels, proba = predict_churn(pipeline, X)
+```
+
+## SHAP explainability
+
+Reusable service: `explanation.ExplanationService`.
+
+- **Global importance** — mean `|SHAP|` over a sample (`global_importance`).
+- **Individual explanations** — per-feature SHAP values for one row (`explain_instance`).
+- **Plots** — written under `docs/images/` (global bar chart + local contribution chart).
+- **Supported estimators** — `LogisticRegression` (linear explainer), `RandomForestClassifier` (tree explainer), and `XGBClassifier` (tree explainer, with automatic permutation fallback if the installed SHAP/XGBoost pair cannot load the booster).
+- **Unsupported models** — raise `UnsupportedModelError` (or are skipped when training with `--explain`); no fabricated attributions.
+
+```python
+from explanation import ExplanationService
+from explanation.plotting import save_global_importance_plot, save_local_explanation_plot
+
+service = ExplanationService(pipeline, X_train, max_background=100)
+importance = service.global_importance(X_test)
+local = service.explain_instance(X_test, row_index=0)
+
+save_global_importance_plot(importance, "docs/images/shap_global_importance.png")
+save_local_explanation_plot(local, "docs/images/shap_local_explanation.png")
+```
+
+Or via CLI after a model is saved:
+
+```bash
+PYTHONPATH=src python3 -m explanation.explain \
+  --model artifacts/best_model.joblib \
+  --data data/raw/patient_churn_dataset.csv \
+  --output docs/images
+```
+
+SHAP plot titles and footnotes state that outputs are **model attributions only**, not clinical advice.
+
+## Tests
+
+```bash
+PYTHONPATH=src pytest -q
+```
+
+## Notebooks
+
+- `richellew-patientchurn-eda.ipynb` — original Kaggle EDA (do not treat as the training source of truth).
+- `notebooks/train_and_evaluate.ipynb` — thin notebook that calls the package APIs.

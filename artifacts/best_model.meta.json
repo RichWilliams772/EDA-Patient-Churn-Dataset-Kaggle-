@@ -1,0 +1,71 @@
+{
+  "best_model": "xgboost",
+  "selection_metric": "roc_auc",
+  "test_metrics": {
+    "roc_auc": 0.645986559372386,
+    "precision": 0.7517985611510791,
+    "recall": 0.7655677655677655,
+    "f1": 0.7586206896551724,
+    "confusion_matrix": {
+      "tn": 58,
+      "fp": 69,
+      "fn": 64,
+      "tp": 209
+    },
+    "threshold": 0.5,
+    "n_samples": 400
+  },
+  "all_models": {
+    "logistic_regression": {
+      "roc_auc": 0.6136829050214878,
+      "precision": 0.7612612612612613,
+      "recall": 0.6190476190476191,
+      "f1": 0.6828282828282828,
+      "confusion_matrix": {
+        "tn": 74,
+        "fp": 53,
+        "fn": 104,
+        "tp": 169
+      },
+      "threshold": 0.5,
+      "n_samples": 400
+    },
+    "random_forest": {
+      "roc_auc": 0.6255083499177987,
+      "precision": 0.7014925373134329,
+      "recall": 0.8608058608058609,
+      "f1": 0.7730263157894737,
+      "confusion_matrix": {
+        "tn": 27,
+        "fp": 100,
+        "fn": 38,
+        "tp": 235
+      },
+      "threshold": 0.5,
+      "n_samples": 400
+    },
+    "xgboost": {
+      "roc_auc": 0.645986559372386,
+      "precision": 0.7517985611510791,
+      "recall": 0.7655677655677655,
+      "f1": 0.7586206896551724,
+      "confusion_matrix": {
+        "tn": 58,
+        "fp": 69,
+        "fn": 64,
+        "tp": 209
+      },
+      "threshold": 0.5,
+      "n_samples": 400
+    }
+  },
+  "n_train": 1600,
+  "n_test": 400,
+  "class_balance_train": {
+    "pos": 1094,
+    "neg": 506
+  },
+  "data_path": "data/raw/patient_churn_dataset.csv",
+  "random_state": 42,
+  "test_size": 0.2
+}

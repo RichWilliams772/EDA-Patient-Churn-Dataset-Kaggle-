@@ -1,0 +1,37 @@
+---
+description: Architecture and safety rules for the patient churn project
+alwaysApply: true
+---
+
+# Patient churn — architecture & safety
+
+## Data & modeling
+
+- Never invent dataset columns. Use only columns present in the repo/notebook schema.
+- Prevent train/test leakage (no fitting on full data before split; beware label-defining features).
+- Fit preprocessing only on training data (sklearn `Pipeline` / transformers `fit` on train).
+- Preserve `richellew-patientchurn-eda.ipynb` — do not overwrite or treat it as the source of truth for production code.
+- Use type hints and tests for new Python modules and API behavior.
+
+```python
+# ❌ BAD — fit imputer / encoder / as_of date on full X before split
+# ✅ GOOD — split first, then pipeline.fit(X_train, y_train)
+```
+
+## Privacy & clinical framing
+
+- Never represent the system as a clinical diagnostic tool, medical device, or care recommendation engine.
+- Do not store personally identifiable or protected health information (no real `PatientID` / MRN persistence or logging).
+- Disclaimers: model scores and SHAP values are operational/model attributions only — not diagnoses.
+
+## Model vs LLM authority
+
+- The ML model output is authoritative; any LLM/UI text is explanatory only and must not invent clinical meaning or override scores.
+
+## Verification
+
+- Run tests and builds after meaningful changes (`pytest`, frontend `npm run build` when UI changes).
+
+## Task close-out
+
+- Summarize every modified file at the end of each task.

@@ -1,0 +1,101 @@
+PatientID,Age,Gender,State,Tenure_Months,Specialty,Insurance_Type,Visits_Last_Year,Missed_Appointments,Days_Since_Last_Visit,Last_Interaction_Date,Overall_Satisfaction,Wait_Time_Satisfaction,Staff_Satisfaction,Provider_Rating,Avg_Out_Of_Pocket_Cost,Billing_Issues,Portal_Usage,Referrals_Made,Distance_To_Facility_Miles
+ANON_0,71,Male,FL,27,Pediatrics,Self-Pay,1,0,422,2024-11-24,4.4,4.4,3.9,3.7,1837,0,0,0,41.6
+ANON_1,61,Female,IL,110,General Practice,Self-Pay,1,1,265,2025-04-30,1.9,4.2,2.5,2.6,1116,1,0,1,18.7
+ANON_2,58,Male,OH,48,Internal Medicine,Medicaid,10,3,153,2025-08-20,1.9,4.0,4.2,3.8,1082,0,0,3,47.1
+ANON_3,49,Male,NY,12,Internal Medicine,Medicaid,6,5,581,2024-06-18,3.2,4.6,3.1,4.2,410,0,0,2,10.3
+ANON_4,61,Male,FL,106,Orthopedics,Medicaid,4,4,176,2025-07-28,2.8,3.0,3.8,4.4,658,0,0,1,24.6
+ANON_5,20,Male,NY,62,Neurology,Medicare,8,2,398,2024-12-18,2.7,2.3,4.3,2.8,342,0,1,0,20.9
+ANON_6,73,Male,FL,26,Orthopedics,Self-Pay,2,2,484,2024-09-23,2.7,1.8,4.2,2.7,803,0,0,2,9.9
+ANON_7,37,Male,CA,88,Family Medicine,Self-Pay,1,0,184,2025-07-20,3.1,4.3,3.1,3.7,707,0,0,2,43.8
+ANON_8,60,Male,MI,65,General Practice,Private,6,5,629,2024-05-01,4.3,4.2,3.5,3.1,1898,0,1,3,19.4
+ANON_9,57,Female,CA,57,Orthopedics,Medicare,4,4,267,2025-04-28,4.3,3.8,4.0,3.8,244,0,0,3,18.1
+ANON_10,57,Female,OH,93,Neurology,Self-Pay,4,2,267,2025-04-28,3.8,1.9,3.0,4.7,1910,0,0,2,28.0
+ANON_11,39,Male,GA,36,Pediatrics,Medicaid,1,1,482,2024-09-25,3.7,3.1,2.6,3.1,959,1,0,3,39.3
+ANON_12,49,Female,OH,76,Neurology,Medicaid,8,2,4,2026-01-16,2.7,4.5,2.1,3.0,597,0,0,2,5.2
+ANON_13,60,Female,NY,5,Orthopedics,Medicare,12,0,264,2025-05-01,3.3,1.8,4.3,2.9,361,0,0,1,3.5
+ANON_14,41,Female,FL,84,Family Medicine,Medicare,4,0,388,2024-12-28,4.2,3.1,4.6,3.1,143,0,0,1,6.7
+ANON_15,68,Female,IL,39,Pediatrics,Medicaid,3,3,186,2025-07-18,4.1,2.5,3.1,2.6,340,0,0,3,5.8
+ANON_16,39,Male,PA,71,General Practice,Self-Pay,6,3,450,2024-10-27,3.6,2.8,4.7,2.9,1409,0,1,0,40.8
+ANON_17,60,Male,CA,15,Internal Medicine,Medicaid,4,4,251,2025-05-14,4.1,3.7,3.2,4.7,1551,0,0,0,28.9
+ANON_18,78,Male,CA,11,Orthopedics,Self-Pay,14,4,356,2025-01-29,2.7,3.6,3.7,4.2,1029,0,0,1,29.1
+ANON_19,36,Male,TX,11,Internal Medicine,Self-Pay,2,1,209,2025-06-25,4.3,2.4,4.6,3.6,823,0,1,3,29.9
+ANON_20,56,Male,MI,5,Orthopedics,Medicare,0,0,718,2024-02-02,3.2,1.5,4.0,2.6,482,0,0,3,14.4
+ANON_21,75,Female,GA,103,Pediatrics,Medicare,2,0,159,2025-08-14,4.4,3.2,5.0,4.4,293,0,0,3,8.8
+ANON_22,64,Male,MI,24,General Practice,Private,2,0,653,2024-04-07,2.3,2.2,2.7,4.8,1772,0,1,1,11.3
+ANON_23,48,Male,IL,43,Pediatrics,Private,13,2,603,2024-05-27,1.9,4.8,4.2,3.9,1389,0,0,2,38.1
+ANON_24,38,Female,FL,76,Internal Medicine,Private,3,0,174,2025-07-30,2.9,2.5,3.7,3.2,1658,0,0,2,44.2
+ANON_25,66,Female,TX,71,Pediatrics,Self-Pay,11,0,348,2025-02-06,2.9,3.9,4.8,4.3,460,0,0,0,39.9
+ANON_26,44,Male,FL,25,Family Medicine,Medicare,2,2,308,2025-03-18,4.8,1.9,3.1,4.3,402,0,0,2,16.6
+ANON_27,45,Male,MI,27,Neurology,Private,8,1,606,2024-05-24,4.2,2.7,3.6,4.2,1755,0,0,3,19.0
+ANON_28,30,Male,CA,107,Orthopedics,Medicaid,0,0,163,2025-08-10,3.1,3.1,3.5,2.9,365,0,0,0,24.9
+ANON_29,40,Male,IL,34,Orthopedics,Medicaid,6,4,504,2024-09-03,4.3,3.9,4.7,3.3,663,0,0,0,30.2
+ANON_30,54,Male,CA,112,Neurology,Medicaid,2,2,566,2024-07-03,4.3,3.5,3.5,3.1,1062,1,0,2,26.2
+ANON_31,70,Female,GA,40,Orthopedics,Medicaid,14,5,707,2024-02-13,4.8,3.5,4.8,2.6,664,0,0,2,22.0
+ANON_32,48,Male,FL,112,Pediatrics,Self-Pay,9,3,186,2025-07-18,2.7,3.1,4.9,3.2,1907,0,1,2,19.1
+ANON_33,36,Female,NY,20,Internal Medicine,Private,1,0,485,2024-09-22,1.9,2.4,2.9,4.9,892,0,1,1,21.5
+ANON_34,80,Female,PA,86,Orthopedics,Medicaid,12,4,324,2025-03-02,3.5,2.3,4.9,3.2,285,0,0,0,43.8
+ANON_35,54,Female,NY,95,Pediatrics,Private,1,0,610,2024-05-20,3.4,4.7,3.3,3.5,1944,0,0,2,28.7
+ANON_36,35,Male,MI,78,Family Medicine,Medicare,6,3,494,2024-09-13,4.5,2.9,2.3,4.3,317,0,0,1,35.8
+ANON_37,71,Female,MI,26,Cardiology,Medicaid,9,3,160,2025-08-13,3.8,4.8,4.8,3.0,307,0,0,3,21.3
+ANON_38,43,Female,OH,111,Neurology,Medicare,12,5,491,2024-09-16,2.3,2.4,2.3,2.6,398,1,0,1,42.4
+ANON_39,40,Female,PA,37,Orthopedics,Medicare,8,5,679,2024-03-12,3.0,3.5,2.7,2.6,444,0,0,1,23.6
+ANON_40,64,Female,CA,86,Neurology,Medicare,10,0,548,2024-07-21,4.3,4.7,3.5,3.3,254,0,1,0,1.1
+ANON_41,42,Female,OH,27,Pediatrics,Self-Pay,6,1,500,2024-09-07,5.0,4.1,3.6,4.9,69,0,0,3,47.3
+ANON_42,61,Male,CA,100,Neurology,Private,10,3,141,2025-09-01,4.8,1.6,3.1,3.1,1152,0,0,0,12.7
+ANON_43,56,Male,IL,10,Pediatrics,Medicaid,6,5,47,2025-12-04,4.7,1.9,3.5,4.2,1016,0,1,2,38.7
+ANON_44,82,Male,IL,89,Orthopedics,Self-Pay,1,0,397,2024-12-19,4.9,3.5,4.7,3.7,548,0,1,0,4.4
+ANON_45,43,Female,IL,71,General Practice,Private,12,5,597,2024-06-02,3.2,3.3,2.2,3.1,638,0,0,0,27.1
+ANON_46,37,Female,GA,5,Internal Medicine,Private,5,0,677,2024-03-14,2.8,3.7,3.1,2.5,384,0,1,1,16.7
+ANON_47,76,Female,CA,98,General Practice,Self-Pay,3,0,283,2025-04-12,4.6,2.0,2.9,2.7,1357,0,0,2,15.3
+ANON_48,52,Female,MI,1,General Practice,Private,14,4,28,2025-12-23,1.7,2.8,4.0,4.5,600,0,0,3,3.0
+ANON_49,60,Male,NC,104,Neurology,Self-Pay,7,1,322,2025-03-04,4.6,2.0,4.3,3.4,1672,0,0,0,16.6
+ANON_50,53,Female,NY,104,Cardiology,Self-Pay,0,0,313,2025-03-13,2.5,2.6,3.5,3.5,279,0,0,2,42.0
+ANON_51,76,Female,OH,61,Orthopedics,Medicare,8,2,493,2024-09-14,4.9,2.5,4.3,2.5,317,0,0,0,15.2
+ANON_52,61,Female,GA,102,Neurology,Private,15,3,204,2025-06-30,3.3,3.6,4.1,4.8,593,1,0,0,2.6
+ANON_53,63,Male,FL,38,Neurology,Private,15,5,39,2025-12-12,4.1,2.6,3.6,3.9,1309,0,0,1,9.8
+ANON_54,79,Male,CA,109,Orthopedics,Medicare,5,5,408,2024-12-08,4.4,4.1,3.3,3.4,54,1,1,2,41.3
+ANON_55,86,Female,NY,84,Pediatrics,Self-Pay,6,4,571,2024-06-28,2.7,4.0,4.0,4.6,1392,0,0,2,47.8
+ANON_56,65,Female,TX,56,Neurology,Medicare,11,2,532,2024-08-06,4.4,2.4,3.5,2.9,473,0,0,3,17.5
+ANON_57,69,Female,MI,79,Pediatrics,Medicare,3,1,596,2024-06-03,1.5,1.8,2.5,4.7,93,0,0,2,41.6
+ANON_58,57,Female,NY,109,Neurology,Self-Pay,14,5,242,2025-05-23,2.7,2.4,2.4,3.7,128,0,0,2,2.7
+ANON_59,52,Male,OH,99,Pediatrics,Self-Pay,11,1,120,2025-09-22,3.7,2.0,4.8,2.5,1796,0,0,3,3.8
+ANON_60,24,Male,PA,115,General Practice,Private,6,5,628,2024-05-02,3.0,3.2,3.6,3.1,1690,0,0,1,32.1
+ANON_61,55,Male,GA,70,Internal Medicine,Self-Pay,1,1,135,2025-09-07,4.8,3.1,4.9,2.6,1572,0,0,0,24.3
+ANON_62,40,Female,NC,81,Pediatrics,Medicaid,0,0,711,2024-02-09,2.2,4.1,3.8,4.4,1331,0,0,3,18.3
+ANON_63,58,Female,GA,99,General Practice,Private,5,2,651,2024-04-09,4.0,4.4,3.5,4.2,845,1,0,2,7.0
+ANON_64,36,Female,TX,32,Family Medicine,Medicare,9,4,491,2024-09-16,4.6,3.4,3.9,2.9,147,0,0,1,49.0
+ANON_65,64,Female,TX,111,Internal Medicine,Self-Pay,4,4,418,2024-11-28,2.6,4.8,4.2,2.8,946,0,0,2,29.0
+ANON_66,55,Male,NY,9,Neurology,Medicaid,14,2,427,2024-11-19,2.2,3.4,2.2,3.2,169,0,0,1,39.2
+ANON_67,43,Female,MI,57,Cardiology,Medicare,15,1,179,2025-07-25,1.9,2.8,4.4,4.8,246,0,0,3,37.8
+ANON_68,65,Female,FL,118,Neurology,Private,9,5,363,2025-01-22,2.7,2.9,4.6,3.9,818,0,1,2,47.2
+ANON_69,55,Female,NC,47,Neurology,Medicaid,5,2,596,2024-06-03,3.2,3.5,2.5,3.0,154,0,0,0,7.1
+ANON_70,42,Male,NY,4,General Practice,Medicare,0,0,559,2024-07-10,4.4,1.6,2.2,2.8,91,0,0,0,35.4
+ANON_71,24,Male,FL,58,Family Medicine,Self-Pay,9,2,423,2024-11-23,4.0,2.0,2.6,4.8,1891,0,0,0,40.1
+ANON_72,48,Male,FL,88,Internal Medicine,Self-Pay,3,3,454,2024-10-23,3.8,1.9,4.8,3.8,1179,0,1,3,11.5
+ANON_73,44,Female,FL,88,Family Medicine,Private,5,1,204,2025-06-30,1.6,2.0,3.4,3.0,331,0,0,3,8.4
+ANON_74,77,Male,NY,43,Pediatrics,Medicare,4,4,284,2025-04-11,3.3,3.1,4.4,3.0,488,0,0,0,10.9
+ANON_75,35,Female,PA,47,General Practice,Medicare,7,5,104,2025-10-08,4.4,1.8,4.9,2.5,44,0,0,2,42.5
+ANON_76,73,Male,CA,13,General Practice,Medicaid,5,0,632,2024-04-28,1.9,1.7,4.5,3.9,1418,0,0,1,14.8
+ANON_77,61,Male,PA,50,Pediatrics,Private,12,1,671,2024-03-20,1.8,3.2,2.7,4.0,1736,0,0,2,37.6
+ANON_78,85,Male,PA,48,Internal Medicine,Private,1,0,29,2025-12-22,3.7,1.7,2.4,4.0,1601,0,0,3,23.0
+ANON_79,64,Male,PA,72,Neurology,Private,9,4,152,2025-08-21,1.7,1.8,4.6,4.4,1370,1,0,2,2.7
+ANON_80,64,Female,PA,31,Family Medicine,Medicare,7,0,99,2025-10-13,3.8,1.7,3.2,2.9,481,0,0,3,8.0
+ANON_81,32,Male,TX,39,Pediatrics,Private,2,2,535,2024-08-03,3.9,1.6,4.5,5.0,945,0,0,1,20.5
+ANON_82,64,Male,NY,102,Cardiology,Medicare,10,0,54,2025-11-27,2.4,2.3,5.0,3.3,423,0,0,2,20.4
+ANON_83,28,Female,PA,60,Cardiology,Private,13,1,180,2025-07-24,3.5,1.7,4.8,3.2,1523,0,0,2,1.5
+ANON_84,57,Female,MI,51,General Practice,Self-Pay,9,1,163,2025-08-10,3.4,4.0,2.8,5.0,1984,0,0,0,13.2
+ANON_85,48,Male,OH,37,Orthopedics,Self-Pay,15,5,79,2025-11-02,3.2,4.5,2.2,4.1,1369,0,0,2,34.3
+ANON_86,48,Male,OH,20,Family Medicine,Medicare,8,1,694,2024-02-26,2.5,2.0,3.1,4.4,183,0,1,3,31.3
+ANON_87,84,Male,PA,87,Pediatrics,Medicare,10,4,472,2024-10-05,2.3,3.8,3.5,4.0,120,0,0,2,2.1
+ANON_88,23,Male,FL,37,Orthopedics,Medicare,8,0,174,2025-07-30,3.5,4.0,2.3,3.3,462,0,0,0,44.2
+ANON_89,74,Male,IL,87,General Practice,Medicare,9,5,650,2024-04-10,1.6,3.4,4.3,3.6,22,0,0,0,13.1
+ANON_90,46,Female,TX,64,Internal Medicine,Self-Pay,4,1,527,2024-08-11,2.1,1.7,3.8,4.7,883,0,0,2,15.8
+ANON_91,35,Male,PA,71,Cardiology,Medicaid,5,0,104,2025-10-08,2.6,3.1,4.7,4.1,273,0,0,0,31.4
+ANON_92,50,Female,IL,96,Pediatrics,Medicare,15,2,668,2024-03-23,2.0,2.1,4.5,3.7,194,0,0,2,3.0
+ANON_93,41,Female,IL,109,Cardiology,Medicaid,4,4,567,2024-07-02,4.2,3.0,2.8,3.1,1974,0,0,3,13.7
+ANON_94,53,Male,PA,32,Neurology,Medicaid,4,2,95,2025-10-17,2.0,1.7,2.8,4.8,957,0,0,0,10.3
+ANON_95,34,Male,NY,46,Orthopedics,Private,7,2,59,2025-11-22,3.5,1.7,3.7,3.2,338,0,1,3,31.2
+ANON_96,47,Female,GA,4,Pediatrics,Private,7,3,264,2025-05-01,1.8,3.1,2.8,3.4,52,0,1,2,35.2
+ANON_97,25,Female,IL,48,Orthopedics,Medicare,14,3,527,2024-08-11,3.0,3.6,2.5,3.8,156,0,0,3,18.3
+ANON_98,49,Female,OH,70,Pediatrics,Medicare,6,1,551,2024-07-18,3.3,2.7,4.1,3.4,138,0,1,2,25.9
+ANON_99,55,Female,FL,73,Pediatrics,Medicare,8,5,205,2025-06-29,4.8,2.8,2.5,3.1,20,0,0,0,25.8

@@ -1,0 +1,9 @@
+{
+  "explainer_type": "permutation_fallback",
+  "n_features": 41,
+  "global_plot": "docs/images/shap_global_importance.png",
+  "local_plot": "docs/images/shap_local_explanation.png",
+  "row_index": 0,
+  "model_probability": 0.7056757211685181,
+  "note": "SHAP values describe model attributions on transformed features. They are not clinical interpretations."
+}
