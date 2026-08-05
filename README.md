@@ -5,33 +5,14 @@
 
 ---
 
-## 🎥 Demo
-
-### Live Demo
-> *(Coming Soon – Vercel + Render Deployment)*
-
-### Demo Video
-> *(Add Loom or YouTube link here)*
-
----
-
 ## 📸 Screenshots
 
-### Executive Dashboard
+<img width="1440" height="900" alt="Screenshot 2026-08-05 at 4 10 35 PM" src="https://github.com/user-attachments/assets/0719edae-9a21-4925-8790-93561f39a03b" />
+<img width="1440" height="900" alt="Screenshot 2026-08-05 at 4 13 00 PM" src="https://github.com/user-attachments/assets/d6fb6f5c-5563-41b6-9657-60fe801ed4a3" />
+<img width="1440" height="900" alt="Screenshot 2026-08-05 at 4 13 08 PM" src="https://github.com/user-attachments/assets/a798fe17-edee-4c3b-9110-9d56e1bb4596" />
+<img width="1440" height="900" alt="Screenshot 2026-08-05 at 4 12 14 PM" src="https://github.com/user-attachments/assets/c3835e80-eb33-4a3e-b636-cbed53065959" />
 
-![Dashboard](docs/images/dashboard.png)
 
-### Patient Risk Prediction
-
-![Prediction](docs/images/prediction.png)
-
-### SHAP Explainability
-
-![SHAP](docs/images/shap.png)
-
-### Batch Prediction
-
-![Batch](docs/images/batch.png)
 
 ---
 
